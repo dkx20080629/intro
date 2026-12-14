@@ -230,6 +230,52 @@ img {
   box-shadow: var(--shadow-sm);
 }
 
+/* Skills Section - Tag Cloud (Version B) */
+.skills-tags-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.skill-tag-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.skill-tag-card:hover {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.skill-tag-icon {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.skill-tag-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.skill-tag-cat {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
 /* Experience Timeline */
 .timeline {
   position: relative;
@@ -468,6 +514,10 @@ img {
 
 /* Tablet */
 @media (max-width: 900px) {
+  .skills-tags-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -535,6 +585,10 @@ img {
 
   .timeline-card {
     padding: 16px 18px;
+  }
+
+  .skills-tags-grid {
+    grid-template-columns: 1fr;
   }
 
   .projects-grid {
