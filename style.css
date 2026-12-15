@@ -8,9 +8,37 @@
   --primary-dark: #4338ca;
   --primary-soft: #eef2ff;
   --border: #e2e8f0;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --hero-bg: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  --avatar-border: #ffffff;
+  --track-bg: #e2e8f0;
+  --timeline-line: #c7d2fe;
+  --timeline-dot-border: #ffffff;
+  --banner-3-bg: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.1);
   --radius: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #050608;
+  --bg-alt: #090a0e;
+  --surface: #111218;
+  --text: #eceef2;
+  --text-muted: #7f8696;
+  --primary: #818cf8;
+  --primary-dark: #6366f1;
+  --primary-soft: rgba(129, 140, 248, 0.14);
+  --border: #1e2029;
+  --nav-bg: rgba(5, 6, 8, 0.9);
+  --hero-bg: linear-gradient(180deg, #0a0b10 0%, #050608 100%);
+  --avatar-border: #181a22;
+  --track-bg: #1e2029;
+  --timeline-line: #272936;
+  --timeline-dot-border: #050608;
+  --banner-3-bg: linear-gradient(135deg, #141824 0%, #0d1018 100%);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.72);
 }
 
 *,
@@ -30,6 +58,7 @@ body {
   color: var(--text);
   background-color: var(--bg);
   line-height: 1.7;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -79,9 +108,10 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .nav-content {
@@ -135,10 +165,32 @@ img {
   width: 100%;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
 /* Hero / Personal Info */
 .hero {
   padding: 88px 0 80px;
-  background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  background: var(--hero-bg);
 }
 
 .hero-content {
@@ -154,8 +206,8 @@ img {
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 12px 30px rgba(79, 70, 229, 0.18);
-  border: 4px solid #ffffff;
-  transition: transform 0.3s ease;
+  border: 4px solid var(--avatar-border);
+  transition: transform 0.3s ease, border-color 0.25s ease;
 }
 
 .avatar:hover {
@@ -219,7 +271,7 @@ img {
 }
 
 .btn-outline {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
 }
@@ -249,7 +301,7 @@ img {
 .skill-bar-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: #c7d2fe;
+  border-color: var(--primary);
 }
 
 .skill-bar-header {
@@ -278,7 +330,7 @@ img {
 .skill-track {
   width: 100%;
   height: 10px;
-  background: #e2e8f0;
+  background: var(--track-bg);
   border-radius: 999px;
   overflow: hidden;
   margin-bottom: 10px;
@@ -296,11 +348,36 @@ img {
   color: var(--text-muted);
 }
 
+.skill-card-link {
+  display: block;
+  cursor: pointer;
+}
+
+.skill-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skill-link-hint {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+
+.skill-card-link:hover .skill-link-hint {
+  transform: translateX(4px);
+}
+
 /* Experience Timeline */
 .timeline {
   position: relative;
   padding-left: 32px;
-  border-left: 3px solid #c7d2fe;
+  border-left: 3px solid var(--timeline-line);
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -319,8 +396,8 @@ img {
   height: 14px;
   border-radius: 50%;
   background: var(--primary);
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 3px #c7d2fe;
+  border: 3px solid var(--timeline-dot-border);
+  box-shadow: 0 0 0 3px var(--timeline-line);
 }
 
 .timeline-date {
@@ -400,11 +477,21 @@ img {
   padding: 12px;
 }
 
+.project-media-cover {
+  padding: 0;
+  background: var(--bg-alt);
+}
+
 .project-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   transition: transform 0.35s ease;
+}
+
+.project-img-cover {
+  object-fit: cover;
+  object-position: center 62%;
 }
 
 .project-card:hover .project-img {
@@ -420,7 +507,7 @@ img {
 }
 
 .banner-3 {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: var(--banner-3-bg);
 }
 
 .project-body {
@@ -476,6 +563,373 @@ img {
   background: var(--primary-soft);
   padding: 4px 10px;
   border-radius: 999px;
+}
+
+/* Contact Section */
+.contact-intro {
+  color: var(--text-muted);
+  margin-top: -16px;
+  margin-bottom: 28px;
+  font-size: 1rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.contact-card h3 {
+  font-size: 1rem;
+  margin-bottom: 2px;
+  color: var(--text);
+}
+
+.contact-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* Piano Page Interactive Falling Musical Symbols Canvas */
+.piano-page {
+  position: relative;
+}
+
+.piano-page .piano-main,
+.piano-page .footer {
+  position: relative;
+  z-index: 1;
+}
+
+.piano-page .piano-main {
+  background: transparent;
+}
+
+.piano-page .back-to-top {
+  bottom: 96px;
+}
+
+.music-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+/* Piano Repertoire Reel Layout */
+.piano-main {
+  background: var(--bg);
+}
+
+.piano-container {
+  width: min(740px, 92%);
+}
+
+.piano-hero {
+  padding: 36px 0 8px;
+  background: transparent;
+}
+
+.piano-hero h1 {
+  font-size: 2.1rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.piano-reels-section {
+  padding: 20px 0 112px;
+  background: transparent;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 14px;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-3px);
+}
+
+.reel-block + .reel-block {
+  margin-top: 52px;
+}
+
+.reel-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.reel-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.reel-scroll {
+  position: relative;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 16px 8px 36px 4px;
+  background: transparent;
+  border: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.reel-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.reel-scroll-compact {
+  max-height: none;
+  padding: 8px 8px 8px 4px;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.reel-list {
+  list-style: none;
+  position: relative;
+  padding-left: 34px;
+}
+
+.reel-list::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+  opacity: 0.75;
+}
+
+.reel-item,
+.reel-external {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 15px 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+}
+
+.reel-item-link {
+  padding: 0;
+  display: block;
+}
+
+.reel-external {
+  width: 100%;
+}
+
+.reel-item:not(.reel-item-link):hover,
+.reel-external:hover {
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.reel-item.is-active,
+.reel-item.is-playing {
+  color: var(--text);
+}
+
+.reel-dot {
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.6;
+  transition: all 0.25s ease;
+}
+
+.reel-item:hover .reel-dot,
+.reel-external:hover .reel-dot {
+  opacity: 1;
+  background: var(--text);
+}
+
+.reel-item.is-active .reel-dot,
+.reel-item.is-playing .reel-dot {
+  left: -31px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border: 1.8px solid var(--text);
+  opacity: 1;
+  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 6.5px var(--text);
+}
+
+.reel-item.is-playing .reel-dot {
+  animation: reelPulse 2s ease-in-out infinite;
+}
+
+@keyframes reelPulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 6.5px var(--text), 0 0 0 0 rgba(255, 255, 255, 0.22);
+  }
+  50% {
+    box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 6.5px var(--text), 0 0 0 7px rgba(255, 255, 255, 0);
+  }
+}
+
+.reel-name {
+  font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  transition: font-size 0.22s ease, font-weight 0.22s ease;
+}
+
+.reel-item.is-active .reel-name,
+.reel-item.is-playing .reel-name {
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+
+.reel-ext-arrow {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  opacity: 0.55;
+  margin-left: 4px;
+}
+
+/* Sticky Now-Playing Bar (Vibrating Piano String) */
+.now-playing-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border);
+  padding: 12px 0 10px;
+}
+
+.now-playing-inner {
+  width: min(740px, 92%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.np-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.np-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.np-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.np-toggle:hover {
+  border-color: var(--text);
+  transform: scale(1.06);
+}
+
+.np-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-time {
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.np-string-canvas {
+  width: 100%;
+  height: 32px;
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.audio-credit {
+  margin-top: 36px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
 }
 
 /* Footer */
@@ -534,7 +988,8 @@ img {
 
 /* Tablet */
 @media (max-width: 900px) {
-  .projects-grid {
+  .projects-grid,
+  .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -607,7 +1062,26 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .projects-grid {
+  .projects-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reel-name {
+    font-size: 1rem;
+  }
+
+  .reel-item.is-active .reel-name,
+  .reel-item.is-playing .reel-name {
+    font-size: 1.08rem;
+  }
+
+  .reel-time,
+  .np-time {
+    font-size: 0.78rem;
+  }
+
+  .back-to-top {
+    bottom: 84px;
   }
 }

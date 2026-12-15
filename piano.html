@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鋼琴曲目清單 | Ken</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="piano-page">
+  <!-- 互動式音樂記號飄落背景 -->
+  <canvas id="music-canvas" class="music-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="logo">Ken</a>
+      <nav class="nav-links" aria-label="鋼琴頁面導覽列">
+        <a href="index.html">← 回到首頁</a>
+        <a href="index.html#skills">技能專長</a>
+        <a href="index.html#projects">作品集</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換淺色模式" aria-pressed="true">☀️ 淺色</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="piano-main">
+    <section class="section piano-hero">
+      <div class="container piano-container">
+        <a href="index.html#skills" class="back-link">← 返回個人簡歷</a>
+      </div>
+    </section>
+
+    <section class="section piano-reels-section">
+      <div class="container piano-container">
+        <!-- 卷軸 1：已練完 -->
+        <div class="reel-block">
+          <div class="reel-header">
+            <h2 class="reel-title">已練完</h2>
+          </div>
+          <div class="reel-scroll" role="region" aria-label="已練完曲目卷軸">
+            <ul class="reel-list">
+              <li class="reel-item" data-audio="audio/liebestraum-no3.mp3" data-title="Liebestraum No. 3" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Liebestraum No. 3</span>
+              </li>
+              <li class="reel-item" data-audio="audio/fantaisie-impromptu.mp3" data-title="Fantaisie-Impromptu, Op. 66" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Fantaisie-Impromptu, Op. 66</span>
+              </li>
+              <li class="reel-item" data-audio="audio/fur-elise.mp3" data-title="Für Elise" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Für Elise</span>
+              </li>
+              <li class="reel-item" data-audio="audio/turkish-march.mp3" data-title="Turkish March" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Turkish March</span>
+              </li>
+              <li class="reel-item reel-item-link">
+                <a href="https://www.youtube.com/results?search_query=Yiruma+River+Flows+in+You+official" target="_blank" rel="noopener noreferrer" class="reel-external">
+                  <span class="reel-dot" aria-hidden="true"></span>
+                  <span class="reel-name">River Flows in You <span class="reel-ext-arrow">↗</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 卷軸 2：練習中 -->
+        <div class="reel-block">
+          <div class="reel-header">
+            <h2 class="reel-title">練習中</h2>
+          </div>
+          <div class="reel-scroll reel-scroll-compact" role="region" aria-label="練習中曲目卷軸">
+            <ul class="reel-list">
+              <li class="reel-item" data-audio="audio/la-campanella.mp3" data-title="La Campanella" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">La Campanella</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 卷軸 3：目標曲目 -->
+        <div class="reel-block">
+          <div class="reel-header">
+            <h2 class="reel-title">目標曲目</h2>
+          </div>
+          <div class="reel-scroll" role="region" aria-label="目標曲目卷軸">
+            <ul class="reel-list">
+              <li class="reel-item" data-audio="audio/ballade-no1.mp3" data-title="Ballade No. 1 in G minor, Op. 23" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Ballade No. 1 in G minor, Op. 23</span>
+              </li>
+              <li class="reel-item" data-audio="audio/nocturne-op48-no1.mp3" data-title="Nocturne in C minor, Op. 48, No. 1" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Nocturne in C minor, Op. 48, No. 1</span>
+              </li>
+              <li class="reel-item" data-audio="audio/clair-de-lune.mp3" data-title="Clair de lune" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Clair de lune</span>
+              </li>
+              <li class="reel-item" data-audio="audio/moonlight-3rd.mp3" data-title='Sonata No. 14 "Moonlight" 3rd Movement' tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Sonata No. 14 &ldquo;Moonlight&rdquo; 3rd Movement</span>
+              </li>
+              <li class="reel-item" data-audio="audio/prelude-c-sharp-minor.mp3" data-title="Prelude in C-sharp minor" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Prelude in C-sharp minor</span>
+              </li>
+              <li class="reel-item" data-audio="audio/nocturne-op9-no1.mp3" data-title="Nocturne in B-flat minor, Op. 9, No. 1" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Nocturne in B-flat minor, Op. 9, No. 1</span>
+              </li>
+              <li class="reel-item" data-audio="audio/nocturne-op9-no2.mp3" data-title="Nocturne in E-flat major, Op. 9, No. 2" tabindex="0" role="button">
+                <span class="reel-dot" aria-hidden="true"></span>
+                <span class="reel-name">Nocturne in E-flat major, Op. 9, No. 2</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="audio-credit">
+          試聽音檔來源：Wikimedia Commons 與 Musopen 公開授權錄音（Public Domain / CC0 / CC BY-SA）。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部動態琴弦播放控制列 -->
+  <div id="now-playing-bar" class="now-playing-bar" hidden>
+    <div class="container now-playing-inner">
+      <div class="np-top-row">
+        <div class="np-left">
+          <button id="np-toggle" class="np-toggle" type="button" aria-label="播放或暫停">⏸</button>
+          <span id="np-title" class="np-title">未選擇曲目</span>
+        </div>
+        <span id="np-time" class="np-time">00:00 / 00:00</span>
+      </div>
+      <canvas id="np-string" class="np-string-canvas" aria-label="動態琴弦播放進度條"></canvas>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Ken. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="回到頁面頂端">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

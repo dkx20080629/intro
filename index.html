@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +16,7 @@
         <a href="#experience">經歷</a>
         <a href="#projects">作品集</a>
         <a href="#contact">聯絡方式</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換淺色模式" aria-pressed="true">☀️ 淺色</button>
       </nav>
     </div>
   </header>
@@ -32,15 +33,13 @@
         </div>
 
         <div class="hero-text">
-          <p class="badge">輔仁大學 大一｜中和高中畢業</p>
-          <h1>嗨，我是 Ken</h1>
-          <p class="bio">
-            喜歡透過程式與設計解決生活中的小問題，目前持續累積網頁開發與專題實作經驗，期待打造兼具美感與實用性的數位作品。
-          </p>
+          <h1>Ken</h1>
+          <p class="bio">Be water, my friend.</p>
 
-          <div id="contact" class="contact-links">
+          <div class="contact-links">
             <a href="mailto:dkx0629@gmail.com" class="btn btn-primary">📧 dkx0629@gmail.com</a>
             <a href="https://github.com/dkx20080629" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💻 GitHub</a>
+            <a href="https://www.instagram.com/82939_o/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📷 Instagram</a>
           </div>
         </div>
       </div>
@@ -52,58 +51,46 @@
         <div class="skills-bars-grid">
           <div class="skill-bar-card">
             <div class="skill-bar-header">
-              <span class="skill-name">Python 程式設計</span>
-              <span class="skill-percent">85%</span>
+              <span class="skill-name">C++ 競程</span>
             </div>
-            <div class="skill-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Python 程式設計熟練度 85%">
+            <div class="skill-track" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="C++ 競程">
               <div class="skill-fill" style="width: 85%;"></div>
             </div>
-            <p class="skill-note">邏輯實作、工具開發與專案腳本撰寫</p>
+            <p class="skill-note">演算法與資料結構解題、學科能力競賽與 CPE 題目實戰</p>
           </div>
 
           <div class="skill-bar-card">
             <div class="skill-bar-header">
-              <span class="skill-name">YOLO 視覺辨識 &amp; Jetson Nano</span>
-              <span class="skill-percent">80%</span>
+              <span class="skill-name">Python / Java / C 基本開發</span>
             </div>
-            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="YOLO 與 Jetson Nano 熟練度 80%">
+            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Python、Java、C 基本開發">
               <div class="skill-fill" style="width: 80%;"></div>
             </div>
-            <p class="skill-note">資料集訓練權重與邊緣運算即時部署</p>
+            <p class="skill-note">程式邏輯實作、工具開發、電腦視覺應用與物件導向基礎</p>
           </div>
 
           <div class="skill-bar-card">
             <div class="skill-bar-header">
-              <span class="skill-name">HTML / CSS 響應式切版</span>
-              <span class="skill-percent">78%</span>
+              <span class="skill-name">HTML / CSS / JS 基本開發</span>
             </div>
-            <div class="skill-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="HTML 與 CSS 熟練度 78%">
+            <div class="skill-track" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="HTML、CSS、JavaScript 基本開發">
               <div class="skill-fill" style="width: 78%;"></div>
             </div>
-            <p class="skill-note">語意化結構、CSS Grid 排版與手機版適配</p>
+            <p class="skill-note">響應式網頁切版、深色模式切換與基礎前端互動功能</p>
           </div>
 
-          <div class="skill-bar-card">
+          <a href="piano.html" class="skill-bar-card skill-card-link">
             <div class="skill-bar-header">
-              <span class="skill-name">Git / GitHub 團隊協作</span>
-              <span class="skill-percent">82%</span>
+              <span class="skill-name">鋼琴</span>
             </div>
-            <div class="skill-track" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Git 與 GitHub 熟練度 82%">
-              <div class="skill-fill" style="width: 82%;"></div>
-            </div>
-            <p class="skill-note">分支開發、Pull Request 協作與開源內容貢獻</p>
-          </div>
-
-          <div class="skill-bar-card">
-            <div class="skill-bar-header">
-              <span class="skill-name">演算法解題與團隊溝通</span>
-              <span class="skill-percent">80%</span>
-            </div>
-            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="演算法解題與團隊溝通熟練度 80%">
+            <div class="skill-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="鋼琴">
               <div class="skill-fill" style="width: 80%;"></div>
             </div>
-            <p class="skill-note">學科能力競賽訓練、CPE 詳解整理與跨組分工</p>
-          </div>
+            <div class="skill-link-row">
+              <p class="skill-note">業餘興趣與音樂練習，記錄一路彈過與挑戰的曲目</p>
+              <span class="skill-link-hint">查看練過的曲子 →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -179,7 +166,9 @@
           </article>
 
           <article class="project-card">
-            <div class="project-banner banner-2">🧩</div>
+            <div class="project-media project-media-cover">
+              <img src="images/rubik-cube.jpg" alt="魔術方塊求解程式作品圖片" class="project-img project-img-cover" />
+            </div>
             <div class="project-body">
               <h3>二階魔術方塊求解程式</h3>
               <p class="project-desc">高一剛開始自學 Python 時完成的第一個作品。依指定順序輸入打亂後的魔術方塊顏色，程式會輸出以 F / B / D / U / R / L 等代號表示的還原步驟。雖為初學時期作品、仍有許多可改進之處，但記錄了踏入程式世界的第一步。</p>
@@ -201,6 +190,38 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">聯絡方式</h2>
+        <p class="contact-intro">歡迎透過以下管道與我交流、討論程式開發或合作機會！</p>
+        <div class="contact-grid">
+          <a href="mailto:dkx0629@gmail.com" class="contact-card">
+            <span class="contact-icon">📧</span>
+            <div>
+              <h3>Gmail</h3>
+              <p>dkx0629@gmail.com</p>
+            </div>
+          </a>
+
+          <a href="https://github.com/dkx20080629" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-icon">💻</span>
+            <div>
+              <h3>GitHub</h3>
+              <p>github.com/dkx20080629</p>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/82939_o/" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-icon">📷</span>
+            <div>
+              <h3>Instagram</h3>
+              <p>@82939_o</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>

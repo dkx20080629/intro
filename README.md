@@ -6,11 +6,13 @@
 本專案為單頁式個人簡歷與作品集網站，以純 HTML、CSS 與 JavaScript 建置，支援桌機與手機版（寬度 `< 600px`）響應式排版，完整呈現個人資訊、技能專長、國中至大一的學習與競賽經歷，以及代表專案作品。
 
 ## 網站區塊與功能特色
-- **個人資訊與聯絡方式**：呈現姓名、個人頭像、簡介、Email 與 GitHub 連結。
-- **技能專長（`#skills`）**：以進度條與文字說明呈現 Python、YOLO / Jetson Nano、HTML / CSS、Git / GitHub 與演算法／團隊溝通能力。
+- **個人資訊與聯絡方式（`#about`、`#contact`）**：呈現姓名、個人頭像與格言，並設有獨立聯絡方式區塊提供 Gmail、GitHub 與 Instagram 連結。
+- **技能專長（`#skills`）**：以雙欄進度條卡片呈現 C++ 競程、Python / Java / C 基本開發、HTML / CSS / JS 基本開發與鋼琴（點擊鋼琴卡片可跳轉至專屬鋼琴曲目頁 `piano.html`）。
+- **鋼琴曲目試聽頁（`piano.html`）**：以「已練完」、「練習中」、「目標曲目」三個極簡卷軸呈現古典與現代曲目，內建 HTML5 音訊播放、Canvas 動態共振琴弦進度條，以及具備滑鼠引力互動效果的飄落音樂記號背景。
 - **學習與經歷時間軸（`#experience`）**：以垂直時間軸記錄輔仁大學（大一）、中和高中（CPE Guide 開發、FRC 機器人比賽、學科能力競賽）與國中階段經歷。
-- **專案作品集（`#projects`）**：以響應式卡片網格展示 FRC 機器人視覺辨識系統（YOLO + Jetson Nano）、二階魔術方塊 Python 求解程式、以及 CPE Guide 教材網站，每件作品皆含簡介、角色分工與相關圖片或連結。
-- **互動與響應式設計**：
+- **專案作品集（`#projects`）**：以響應式卡片網格展示 FRC 機器人視覺辨識系統（YOLO + Jetson Nano 附圖）、二階魔術方塊 Python 求解程式（附圖與原始碼連結）、以及 CPE Guide 教材網站，每件作品皆含簡介、角色分工與相關圖片或連結。
+- **深色模式、互動與響應式設計**：
+  - 預設啟用極深曜石黑深色模式（Dark Mode），可一鍵切換深／淺色並透過 `localStorage` 跨頁同步記憶
   - 導覽列支援錨點平滑捲動與 Scroll Spy（自動高亮目前瀏覽區塊）
   - 卡片與按鈕 hover 過場動畫、捲動淡入進場動畫及「回到頂端」懸浮按鈕
   - 透過 `<meta name="viewport" content="width=device-width, initial-scale=1.0">` 與 CSS Media Query 確保手機版單欄清晰可讀
